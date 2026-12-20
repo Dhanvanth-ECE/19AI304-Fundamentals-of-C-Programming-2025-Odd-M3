@@ -28,7 +28,45 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main()
+{
+    int num, rem, binary[32], i = 0, k;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &num);
+
+    if (num == 0)
+    {
+        printf("Binary = 0");
+    }
+    else
+    {
+        while (num > 0)
+        {
+            rem = num % 2;
+            binary[i] = rem;
+            i++;
+            num = num / 2;
+        }
+
+        printf("Binary equivalent = ");
+
+        for (k = i - 1; k >= 0; k--)
+        {
+            printf("%d", binary[k]);
+        }
+    }
+
+    return 0;
+}
+```
 # Output:
+Enter a decimal number: 10
+
+Binary equivalent = 1010
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +105,87 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main()
+{
+    int a[10][10], m, i, j, k;
+    int min, max, found = 0;
+
+    printf("Enter matrix order: ");
+    scanf("%d", &m);
+
+    printf("Enter matrix elements:\n");
+
+    for (i = 0; i < m; i++)
+    {
+        for (j = 0; j < m; j++)
+        {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    printf("Matrix:\n");
+
+    for (i = 0; i < m; i++)
+    {
+        for (j = 0; j < m; j++)
+        {
+            printf("%d ", a[i][j]);
+        }
+        printf("\n");
+    }
+
+    for (i = 0; i < m; i++)
+    {
+        min = a[i][0];
+
+        for (j = 1; j < m; j++)
+        {
+            if (a[i][j] < min)
+            {
+                min = a[i][j];
+            }
+        }
+
+        for (j = 0; j < m; j++)
+        {
+            if (a[i][j] == min)
+            {
+                max = a[0][j];
+
+                for (k = 1; k < m; k++)
+                {
+                    if (a[k][j] > max)
+                    {
+                        max = a[k][j];
+                    }
+                }
+
+                if (min == max)
+                {
+                    printf("Saddle point = %d\n", min);
+                    printf("Position = (%d, %d)\n", i + 1, j + 1);
+                    found = 1;
+                }
+            }
+        }
+    }
+
+    if (found == 0)
+    {
+        printf("No saddle point found");
+    }
+
+    return 0;
+}
+```
 # Output:
+<img width="231" height="140" alt="image" src="https://github.com/user-attachments/assets/c3d923d4-2a4e-4113-b044-2201b5747d62" />
+
+<img width="222" height="172" alt="image" src="https://github.com/user-attachments/assets/c2b181d3-4fe7-4213-8d4d-1154b685ac4e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +219,39 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+
+int main()
+{
+    char s[100], d[100];
+    int i, j = 0, len = 0;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+
+    while (s[len] != '\0')
+    {
+        len++;
+    }
+
+    for (i = len - 1; i >= 0; i--)
+    {
+        d[j] = s[i];
+        j++;
+    }
+
+    d[j] = '\0';
+
+    printf("Reversed string = %s", d);
+
+    return 0;
+}
+```
 # Output:
+Enter a string: Hello World
+
+Reversed string = dlroW olleH
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +285,54 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char s[100];
+    int visited[256] = {0};
+    int i, j, n, count;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", s);
+
+    n = strlen(s);
+
+    for (i = 0; i < n; i++)
+    {
+        if (visited[(unsigned char)s[i]] == 0)
+        {
+            count = 0;
+
+            for (j = 0; j < n; j++)
+            {
+                if (s[i] == s[j])
+                {
+                    count++;
+                }
+            }
+
+            printf("%c = %d\n", s[i], count);
+
+            visited[(unsigned char)s[i]] = 1;
+        }
+    }
+
+    return 0;
+}
+```
 # Output:
+Enter a string: hello
+
+h = 1
+
+e = 1
+
+l = 2
+
+o = 1
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +366,65 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[100], words[50][20];
+    int i, j, k = 0, n = 0;
+
+    printf("Enter a string: ");
+    scanf(" %[^\n]", str);
+
+    for (i = 0; ; i++)
+    {
+        if (str[i] == ' ' || str[i] == '\0')
+        {
+            words[n][k] = '\0';
+            n++;
+            k = 0;
+
+            if (str[i] == '\0')
+                break;
+        }
+        else
+        {
+            words[n][k++] = str[i];
+        }
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        for (j = i + 1; j < n; j++)
+        {
+            if (strcmp(words[i], words[j]) == 0)
+            {
+                words[j][0] = '\0';
+            }
+        }
+    }
+
+    printf("String after removing duplicates:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        if (words[i][0] != '\0')
+        {
+            printf("%s ", words[i]);
+        }
+    }
+
+    return 0;
+}
+```
 # Output:
+Enter a string: C is easy and C is powerful
+
+String after removing duplicates:
+
+C is easy and powerful
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
